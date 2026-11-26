@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ABDULLAH MODZ SHOP</title>
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+  :root {
+    --bg: #08070e;
+    --card: #12101d;
+    --card2: #191628;
+    --primary: #9d4edd;
+    --neon: #c77dff;
+    --pink: #ff2a85;
+    --green: #00e676;
+    --red: #ff3d57;
+    --text: #ffffff;
+    --muted: #9a95b5;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
+  body { background: var(--bg); color: var(--text); padding-bottom: 85px; overflow-x: hidden; }
+  
+  /* Header */
+  .header {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 14px 16px; background: rgba(18, 16, 29, 0.95);
+    border-bottom: 1px solid rgba(157, 78, 221, 0.3);
+    position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px);
+  }
+  .brand { font-family: 'Orbitron', sans-serif; font-size: 16px; font-weight: 800; color: #fff; text-shadow: 0 0 10px var(--primary); display: flex; align-items: center; gap: 8px; }
+  .brand span { color: var(--neon); }
+  .header-btns { display: flex; gap: 8px; align-items: center; }
+  .btn-admin { background: linear-gradient(45deg, var(--primary), var(--pink)); border: none; color: #fff; padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; box-shadow: 0 0 12px rgba(157, 78, 221, 0.5); }
+    /* Banner & Stories */
+  .container { max-width: 480px; margin: 0 auto; padding: 12px; }
+  .banner {
+    width: 100%; height: 155px; border-radius: 16px; overflow: hidden;
+    border: 1.5px solid var(--primary); box-shadow: 0 0 18px rgba(157, 78, 221, 0.35);
+    margin-bottom: 14px; position: relative;
+  }
+  .banner img { width: 100%; height: 100%; object-fit: cover; }
+  
+  .stories { display: flex; gap: 14px; overflow-x: auto; padding: 6px 2px 12px; scrollbar-width: none; }
+  .stories::-webkit-scrollbar { display: none; }
+  .story { text-align: center; min-width: 64px; cursor: pointer; }
+  .story-ring {
+    width: 60px; height: 60px; border-radius: 50%; padding: 2.5px;
+    background: linear-gradient(45deg, var(--pink), var(--neon), #00f2fe);
+    margin: 0 auto 5px; box-shadow: 0 0 10px rgba(199, 125, 255, 0.4);
+  }
+  .story-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--bg); }
+  .story p { font-size: 11px; color: #e0dcfc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 64px; }
+
+  /* Filter Tabs */
+  .tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 14px; scrollbar-width: none; }
+  .tab {
+    background: var(--card2); color: var(--muted); border: 1px solid rgba(255,255,255,0.08);
+    padding: 7px 15px; border-radius: 20px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap;
+  }
+  .tab.active { background: linear-gradient(45deg, var(--primary), var(--pink)); color: #fff; border-color: transparent; box-shadow: 0 0 12px rgba(157,78,221,0.5); }
+
+  /* Product Grid */
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .card {
+    background: var(--card); border-radius: 14px; overflow: hidden;
+    border: 1px solid rgba(157, 78, 221, 0.25); transition: 0.2s; cursor: pointer; position: relative;
+  }
+  .card:active { transform: scale(0.97); }
+  .card-img { width: 100%; height: 125px; object-fit: cover; background: #1d1a2f; }
+  .badge {
+    position: absolute; top: 8px; left: 8px; font-size: 10px; font-weight: 700;
+    padding: 3px 8px; border-radius: 6px; text-transform: uppercase;
+  }
+  .badge.online { background: rgba(0, 230, 118, 0.2); color: var(--green); border: 1px solid var(--green); }
+  .badge.offline { background: rgba(255, 61, 87, 0.2); color: var(--red); border: 1px solid var(--red); }
+  .card-body { padding: 10px; }
+  .card-title { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card-price { font-size: 12px; color: var(--neon); font-weight: 600; }
+
+  /* Modals & Inputs */
+  .modal {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82);
+    z-index: 999; align-items: center; justify-content: center; padding: 15px; backdrop-filter: blur(5px);
+  }
+  .modal.show { display: flex; }
+  .modal-box {
+    background: var(--card); border: 1.5px solid var(--primary); border-radius: 18px;
+    width: 100%; max-width: 430px; max-height: 88vh; overflow-y: auto; padding: 18px;
+    box-shadow: 0 0 25px rgba(157, 78, 221, 0.4); position: relative;
+  }
+  .close-btn { position: absolute; top: 14px; right: 16px; font-size: 20px; color: var(--muted); cursor: pointer; }
+  .input, select, textarea {
+    width: 100%; background: var(--card2); border: 1px solid rgba(157,78,221,0.35);
+    color: #fff; padding: 10px 12px; border-radius: 10px; margin-bottom: 10px; font-size: 13px; outline: none;
+  }
+  .btn-full {
+    width: 100%; padding: 11px; border: none; border-radius: 10px; font-weight: 700; font-size: 13px;
+    background: linear-gradient(45deg, var(--primary), var(--pink)); color: #fff; cursor: pointer; margin-top: 6px;
+  }
+  .pkg-item {
+    display: flex; justify-content: space-between; align-items: center;
+    background: var(--card2); padding: 11px 14px; border-radius: 10px; margin-bottom: 8px;
+    border: 1px solid rgba(255,255,255,0.08); cursor: pointer;
+  }
+  .pkg-item.selected { border-color: var(--neon); background: rgba(157, 78, 221, 0.2); }
+
+  /* Bottom Nav */
+  .bottom-nav {
+    position: fixed; bottom: 0; left: 0; right: 0; background: var(--card);
+    border-top: 1px solid rgba(157, 78, 221, 0.3); display: flex; justify-content: space-around;
+    padding: 9px 0; z-index: 200;
+  }
+  .nav-item { text-align: center; color: var(--muted); font-size: 11px; cursor: pointer; flex: 1; }
+  .nav-item.active { color: var(--neon); font-weight: 600; }
+  .nav-item i { display: block; font-size: 18px; margin-bottom: 3px; }
+  .section { display: none; }
+  .section.active { display: block; }
+  .admin-card { background: var(--card2); padding: 12px; border-radius: 12px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.08); }
+</style>
+</head>
+<body>
+  <!-- Header -->
+  <div class="header">
+    <div class="brand"><i class="fas fa-bolt"></i> ABDULLAH <span>MODZ SHOP</span></div>
+    <div class="header-btns">
+      <button class="btn-admin" onclick="openAdminModal()"><i class="fas fa-user-shield"></i> Admin</button>
+    </div>
+  </div>
+
+  <div class="container">
+    <!-- STORE SECTION -->
+    <div id="sec-store" class="section active">
+      <!-- Banner -->
+      <div class="banner">
+        <img id="siteBanner" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900" alt="Banner">
+      </div>
+
+      <!-- Highlight / Story Bar -->
+      <div class="stories" id="storyList"></div>
+
+      <!-- Category Filter Tabs -->
+      <div class="tabs" id="catTabs">
+        <button class="tab active" onclick="filterCat('ALL', this)">ALL</button>
+        <button class="tab" onclick="filterCat('NON ROOT', this)">NON ROOT</button>
+        <button class="tab" onclick="filterCat('ROOT', this)">ROOT</button>
+        <button class="tab" onclick="filterCat('PC', this)">PC</button>
+      </div>
+
+      <!-- Panels Grid -->
+      <div class="grid" id="panelGrid"></div>
+    </div>
+        <!-- ORDERS SECTION -->
+    <div id="sec-orders" class="section">
+      <h3 style="margin-bottom:12px;">My Orders</h3>
+      <div id="myOrdersList"></div>
+    </div>
+
+    <!-- ADD FUND SECTION -->
+    <div id="sec-fund" class="section">
+      <h3 style="margin-bottom:12px;">Add Fund / Payment Info</h3>
+      <div class="admin-card">
+        <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">Official Payment Numbers:</p>
+        <p style="font-size:13px; margin-bottom:6px;"><b>bKash:</b> <span id="viewBkash" style="color:var(--pink);">Not Set</span></p>
+        <p style="font-size:13px; margin-bottom:10px;"><b>Nagad:</b> <span id="viewNagad" style="color:#ff9100;">Not Set</span></p>
+        <a id="tgSupportBtn" href="https://t.me/" target="_blank" class="btn-full" style="display:block; text-align:center; text-decoration:none;">
+          <i class="fab fa-telegram"></i> Telegram Support & Channel
+        </a>
+      </div>
+    </div>
+
+    <!-- RESET SECTION -->
+    <div id="sec-reset" class="section">
+      <h3 style="margin-bottom:12px;">Key / Device Reset Request</h3>
+      <div class="admin-card">
+        <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">Submit your key or order info for reset support.</p>
+        <input type="text" id="resetKey" class="input" placeholder="Enter your Key or Order ID">
+        <input type="text" id="resetReason" class="input" placeholder="Reason (e.g., Device Change / Update)">
+        <button class="btn-full" onclick="submitReset()">Submit Reset Request</button>
+      </div>
+    </div>
+
+    <!-- PROFILE SECTION -->
+    <div id="sec-profile" class="section">
+      <h3 style="margin-bottom:12px;">Profile</h3>
+      <div class="admin-card">
+        <p style="font-size:14px; font-weight:700;">ABDULLAH MODZ SHOP</p>
+        <p style="font-size:12px; color:var(--muted); margin:6px 0 12px;">Instant digital panel store with bKash & Nagad support.</p>
+        <a id="tgChannelBtn" href="https://t.me/" target="_blank" class="btn-full" style="display:block; text-align:center; text-decoration:none;">
+          Join Official Telegram Channel
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <div class="bottom-nav">
+    <div class="nav-item active" onclick="switchSec('store', this)"><i class="fas fa-store"></i>Store</div>
+    <div class="nav-item" onclick="switchSec('orders', this)"><i class="fas fa-box"></i>Orders</div>
+    <div class="nav-item" onclick="switchSec('fund', this)"><i class="fas fa-wallet"></i>Add Fund</div>
+    <div class="nav-item" onclick="switchSec('reset', this)"><i class="fas fa-rotate-right"></i>Reset</div>
+    <div class="nav-item" onclick="switchSec('profile', this)"><i class="fas fa-user"></i>Profile</div>
+  </div>
+    <!-- Popup Notice Modal -->
+  <div class="modal" id="noticeModal">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closeModal('noticeModal')">&times;</span>
+      <h3 style="margin-bottom:8px; color:var(--neon);"><i class="fas fa-bullhorn"></i> Welcome Notice</h3>
+      <p id="noticeText" style="font-size:13px; color:#e6e2ff; line-height:1.5; margin-bottom:14px;">Welcome to ABDULLAH MODZ SHOP!</p>
+      <a id="noticeTgLink" href="https://t.me/" target="_blank" class="btn-full" style="display:block; text-align:center; text-decoration:none;">Join Telegram Channel</a>
+    </div>
+  </div>
+
+  <!-- Panel Details & Package Modal -->
+  <div class="modal" id="panelModal">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closeModal('panelModal')">&times;</span>
+      <img id="mPanelImg" src="" style="width:100%; height:140px; object-fit:cover; border-radius:12px; margin-bottom:10px;">
+      <h3 id="mPanelTitle" style="font-size:16px; margin-bottom:4px;"></h3>
+      <p id="mPanelCat" style="font-size:12px; color:var(--muted); margin-bottom:12px;"></p>
+      <div id="pkgList"></div>
+      <input type="text" id="couponInput" class="input" placeholder="Coupon code (optional)">
+      <button class="btn-full" onclick="openCheckout()">Proceed to Checkout</button>
+    </div>
+  </div>
+
+  <!-- Checkout Modal (bKash / Nagad) -->
+  <div class="modal" id="checkoutModal">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closeModal('checkoutModal')">&times;</span>
+      <h3 style="margin-bottom:10px;">Complete Payment</h3>
+      <p id="chkSummary" style="font-size:13px; color:var(--neon); margin-bottom:10px; font-weight:600;"></p>
+      <div class="admin-card" style="margin-bottom:12px;">
+        <p style="font-size:12px;">Send Money to:</p>
+        <p style="font-size:13px; margin-top:4px;"><b>bKash:</b> <span id="chkBkash" style="color:var(--pink);"></span></p>
+        <p style="font-size:13px; margin-top:2px;"><b>Nagad:</b> <span id="chkNagad" style="color:#ff9100;"></span></p>
+      </div>
+      <select id="payMethod" class="input">
+        <option value="bKash">bKash</option>
+        <option value="Nagad">Nagad</option>
+      </select>
+      <input type="text" id="senderNum" class="input" placeholder="Your Sender Number (01XXXXXXXXX)">
+      <input type="text" id="trxId" class="input" placeholder="Transaction ID (TrxID)">
+      <input type="text" id="buyerTg" class="input" placeholder="Your Telegram @username (for delivery)">
+      <button class="btn-full" onclick="placeOrder()">Submit Order</button>
+    </div>
+  </div>
+    <!-- Admin Panel Modal -->
+  <div class="modal" id="adminModal">
+    <div class="modal-box">
+      <span class="close-btn" onclick="closeModal('adminModal')">&times;</span>
+      <div id="adminLoginBox">
+        <h3 style="margin-bottom:10px;"><i class="fas fa-lock"></i> Admin Login</h3>
+        <input type="password" id="adminPassInput" class="input" placeholder="Enter Admin Password">
+        <button class="btn-full" onclick="loginAdmin()">Login to Dashboard</button>
+      </div>
+
+      <div id="adminDash" style="display:none;">
+        <h3 style="margin-bottom:12px; color:var(--neon);">ABDULLAH MODZ ADMIN</h3>
+
+        <!-- 1. Payment & Site Settings -->
+        <div class="admin-card">
+          <h4 style="font-size:13px; margin-bottom:8px;">1. Payment Numbers & Links</h4>
+          <input type="text" id="admBkash" class="input" placeholder="bKash Personal/Agent Number">
+          <input type="text" id="admNagad" class="input" placeholder="Nagad Personal/Agent Number">
+          <input type="text" id="admTg" class="input" placeholder="Telegram Channel/Support Link (https://t.me/...)">
+          <input type="text" id="admBanner" class="input" placeholder="Top Banner Image URL (https://...)">
+          <textarea id="admNotice" class="input" rows="2" placeholder="Popup Notice Message"></textarea>
+          <input type="text" id="admNewPass" class="input" placeholder="Change Admin Password (optional)">
+          <button class="btn-full" onclick="saveSiteSettings()">Save Site & Payment Settings</button>
+        </div>
+
+        <!-- 2. Add New Panel + Photo + Prices -->
+        <div class="admin-card">
+          <h4 style="font-size:13px; margin-bottom:8px;">2. Add New Panel & Packages</h4>
+          <input type="text" id="pName" class="input" placeholder="Panel Name (e.g. Drip Client VIP)">
+          <select id="pCat" class="input">
+            <option value="NON ROOT">NON ROOT</option>
+            <option value="ROOT">ROOT</option>
+            <option value="PC">PC</option>
+          </select>
+          <select id="pStatus" class="input">
+            <option value="online">API Connected / Online</option>
+            <option value="offline">Maintenance / Offline</option>
+          </select>
+          <input type="text" id="pImg" class="input" placeholder="Panel Thumbnail / Logo Image URL (https://...)">
+          <input type="text" id="pPkgs" class="input" placeholder="Packages (Format: 1 Day:70, 7 Days:350, 30 Days:750)">
+          <button class="btn-full" onclick="addPanel()">+ Add Panel to Store</button>
+        </div>
+
+        <!-- 3. Manage Existing Panels -->
+        <div class="admin-card">
+          <h4 style="font-size:13px; margin-bottom:8px;">3. Existing Panels</h4>
+          <div id="admPanelList"></div>
+        </div>
+
+        <!-- 4. Customer Orders -->
+        <div class="admin-card">
+          <h4 style="font-size:13px; margin-bottom:8px;">4. Customer Orders</h4>
+          <div id="admOrderList"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
+<script>
+  // Replace with your own Firebase project config
+  const firebaseConfig = {
+    apiKey: "YOUR_API_KEY",
+    authDomain: "YOUR_PROJECT.firebaseapp.com",
+    databaseURL: "https://YOUR_PROJECT-default-rtdb.firebaseio.com",
+    projectId: "YOUR_PROJECT_ID",
+    storageBucket: "YOUR_PROJECT.appspot.com",
+    messagingSenderId: "YOUR_SENDER_ID",
+    appId: "YOUR_APP_ID"
+  };
+
+  let db = null;
+  try {
+    if (!firebaseConfig.apiKey.startsWith("YOUR_")) {
+      firebase.initializeApp(firebaseConfig);
+      db = firebase.database();
+    }
+  } catch (e) { console.log("Firebase fallback mode"); }
+
+  let storeState = JSON.parse(localStorage.getItem("abdullahModzLocal")) || {
+    adminPass: "admin123",
+    bkash: "01700000000",
+    nagad: "01800000000",
+    tgLink: "https://t.me/",
+    banner: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=900",
+    notice: "Welcome to ABDULLAH MODZ SHOP! Instant delivery via bKash & Nagad.",
+    panels: [
+      {
+        id: "p1",
+        name: "ABDULLAH VIP MOD",
+        cat: "NON ROOT",
+        status: "online",
+        img: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600",
+        packages: [
+          { label: "1 Day", price: 80 },
+          { label: "7 Days", price: 360 },
+          { label: "30 Days", price: 780 }
+        ]
+      }
+    ],
+    orders: []
+  };
+
+  let currentCat = "ALL";
+  let activePanel = null;
+  let selectedPkg = null;
+
+  function saveLocal() {
+    localStorage.setItem("abdullahModzLocal", JSON.stringify(storeState));
+  }
+
+  function syncToCloud() {
+    saveLocal();
+    if (db) {
+      db.ref("abdullahModzShop").set(storeState);
+    }
+  }
+
+  function listenCloud() {
+    if (!db) return;
+    db.ref("abdullahModzShop").on("value", (snap) => {
+      const val = snap.val();
+      if (val) {
+        storeState = { ...storeState, ...val };
+        storeState.panels = val.panels || [];
+        storeState.orders = val.orders || [];
+        saveLocal();
+        renderAll();
+      }
+    });
+  }
+
+  function renderAll() {
+    document.getElementById("siteBanner").src = storeState.banner || "";
+    document.getElementById("noticeText").innerText = storeState.notice || "";
+    document.getElementById("viewBkash").innerText = storeState.bkash || "Not Set";
+    document.getElementById("viewNagad").innerText = storeState.nagad || "Not Set";
+    document.getElementById("tgSupportBtn").href = storeState.tgLink || "https://t.me/";
+    document.getElementById("tgChannelBtn").href = storeState.tgLink || "https://t.me/";
+    document.getElementById("noticeTgLink").href = storeState.tgLink || "https://t.me/";
+
+    renderStories();
+    renderPanels();
+    renderMyOrders();
+    renderAdminLists();
+  }
+
+  function renderStories() {
+    const el = document.getElementById("storyList");
+    el.innerHTML = storeState.panels.map(p => `
+      <div class="story" onclick="openPanelModal('${p.id}')">
+        <div class="story-ring"><img src="${p.img}" alt="${p.name}"></div>
+        <p>${p.name}</p>
+      </div>
+    `).join("");
+  }
+
+  function renderPanels() {
+    const el = document.getElementById("panelGrid");
+    const list = storeState.panels.filter(p => currentCat === "ALL" || p.cat === currentCat);
+    if (!list.length) {
+      el.innerHTML = `<p style="grid-column:1/-1; text-align:center; color:var(--muted); padding:20px;">No panels found.</p>`;
+      return;
+    }
+    el.innerHTML = list.map(p => {
+      const minPrice = p.packages && p.packages.length ? Math.min(...p.packages.map(x => Number(x.price))) : 0;
+      return `
+        <div class="card" onclick="openPanelModal('${p.id}')">
+          <span class="badge ${p.status === 'online' ? 'online' : 'offline'}">${p.status === 'online' ? 'Online' : 'Offline'}</span>
+          <img class="card-img" src="${p.img}" alt="${p.name}">
+          <div class="card-body">
+            <div class="card-title">${p.name}</div>
+            <div class="card-price">From ${minPrice} BDT</div>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  function filterCat(cat, btn) {
+    currentCat = cat;
+    document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+    btn.classList.add("active");
+    renderPanels();
+  }
+
+  function openPanelModal(id) {
+    const p = storeState.panels.find(x => x.id === id);
+    if (!p) return;
+    activePanel = p;
+    selectedPkg = (p.packages && p.packages[0]) || null;
+    document.getElementById("mPanelImg").src = p.img;
+    document.getElementById("mPanelTitle").innerText = p.name;
+    document.getElementById("mPanelCat").innerText = `${p.cat} • ${p.status.toUpperCase()}`;
+
+    const pkgEl = document.getElementById("pkgList");
+    pkgEl.innerHTML = (p.packages || []).map((pkg, i) => `
+      <div class="pkg-item ${i === 0 ? 'selected' : ''}" onclick="selectPkg(${i}, this)">
+        <span>${pkg.label}</span>
+        <b>${pkg.price} BDT</b>
+      </div>
+    `).join("");
+    document.getElementById("panelModal").classList.add("show");
+  }
+
+  function selectPkg(idx, el) {
+    selectedPkg = activePanel.packages[idx];
+    document.querySelectorAll(".pkg-item").forEach(x => x.classList.remove("selected"));
+    el.classList.add("selected");
+  }
+    function openCheckout() {
+    if (!activePanel || !selectedPkg) return alert("Please select a package!");
+    closeModal("panelModal");
+    document.getElementById("chkSummary").innerText = `${activePanel.name} (${selectedPkg.label}) - ${selectedPkg.price} BDT`;
+    document.getElementById("chkBkash").innerText = storeState.bkash || "Not Set";
+    document.getElementById("chkNagad").innerText = storeState.nagad || "Not Set";
+    document.getElementById("checkoutModal").classList.add("show");
+  }
+
+  function placeOrder() {
+    const sender = document.getElementById("senderNum").value.trim();
+    const trx = document.getElementById("trxId").value.trim();
+    const tg = document.getElementById("buyerTg").value.trim();
+    const method = document.getElementById("payMethod").value;
+
+    if (!sender || !trx) return alert("Please enter Sender Number and TrxID!");
+
+    const order = {
+      id: "ORD" + Date.now().toString().slice(-6),
+      panel: activePanel.name,
+      pkg: selectedPkg.label,
+      amount: selectedPkg.price,
+      method,
+      sender,
+      trx,
+      tg,
+      status: "Pending",
+      time: new Date().toLocaleString()
+    };
+
+    storeState.orders.unshift(order);
+    localStorage.setItem("myLastOrders", JSON.stringify(storeState.orders.slice(0, 20)));
+    syncToCloud();
+    renderMyOrders();
+    renderAdminLists();
+
+    closeModal("checkoutModal");
+    document.getElementById("senderNum").value = "";
+    document.getElementById("trxId").value = "";
+    document.getElementById("buyerTg").value = "";
+    alert("Order submitted! Wait for admin verification.");
+  }
+
+  function renderMyOrders() {
+    const el = document.getElementById("myOrdersList");
+    const orders = storeState.orders || [];
+    if (!orders.length) {
+      el.innerHTML = `<p style="color:var(--muted); font-size:13px;">No orders yet.</p>`;
+      return;
+    }
+    el.innerHTML = orders.map(o => `
+      <div class="admin-card">
+        <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
+          <span>#${o.id} - ${o.panel}</span>
+          <span style="color:${o.status === 'Approved' ? 'var(--green)' : (o.status === 'Rejected' ? 'var(--red)' : '#ffd166')};">${o.status}</span>
+        </div>
+        <p style="font-size:12px; color:var(--muted); margin-top:4px;">${o.pkg} • ${o.amount} BDT (${o.method})</p>
+        <p style="font-size:11px; color:var(--muted);">TrxID: ${o.trx} | From: ${o.sender}</p>
+      </div>
+    `).join("");
+  }
+
+  function submitReset() {
+    const key = document.getElementById("resetKey").value.trim();
+    const reason = document.getElementById("resetReason").value.trim();
+    if (!key) return alert("Enter Key or Order ID!");
+    alert("Reset request noted! Contact Telegram support with Key: " + key);
+    document.getElementById("resetKey").value = "";
+    document.getElementById("resetReason").value = "";
+  }
+    function openAdminModal() {
+    document.getElementById("adminModal").classList.add("show");
+  }
+
+  function loginAdmin() {
+    const pass = document.getElementById("adminPassInput").value;
+    if (pass === (storeState.adminPass || "admin123")) {
+      document.getElementById("adminLoginBox").style.display = "none";
+      document.getElementById("adminDash").style.display = "block";
+      fillAdminInputs();
+      renderAdminLists();
+    } else {
+      alert("Wrong admin password!");
+    }
+  }
+
+  function fillAdminInputs() {
+    document.getElementById("admBkash").value = storeState.bkash || "";
+    document.getElementById("admNagad").value = storeState.nagad || "";
+    document.getElementById("admTg").value = storeState.tgLink || "";
+    document.getElementById("admBanner").value = storeState.banner || "";
+    document.getElementById("admNotice").value = storeState.notice || "";
+    document.getElementById("admNewPass").value = "";
+  }
+
+  function saveSiteSettings() {
+    storeState.bkash = document.getElementById("admBkash").value.trim();
+    storeState.nagad = document.getElementById("admNagad").value.trim();
+    storeState.tgLink = document.getElementById("admTg").value.trim() || "https://t.me/";
+    storeState.banner = document.getElementById("admBanner").value.trim() || storeState.banner;
+    storeState.notice = document.getElementById("admNotice").value.trim();
+
+    const newPass = document.getElementById("admNewPass").value.trim();
+    if (newPass) {
+      storeState.adminPass = newPass;
+    }
+
+    syncToCloud();
+    renderAll();
+    alert("bKash, Nagad & Site Settings saved!");
+  }
+
+  function addPanel() {
+    const name = document.getElementById("pName").value.trim();
+    const cat = document.getElementById("pCat").value;
+    const status = document.getElementById("pStatus").value;
+    const img = document.getElementById("pImg").value.trim() || "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=600";
+    const pkgRaw = document.getElementById("pPkgs").value.trim();
+
+    if (!name || !pkgRaw) return alert("Enter Panel Name and Packages!");
+
+    const packages = pkgRaw.split(",").map(item => {
+      const parts = item.split(":");
+      return {
+        label: (parts[0] || "1 Day").trim(),
+        price: Number((parts[1] || "100").trim()) || 100
+      };
+    });
+
+    storeState.panels.unshift({
+      id: "p_" + Date.now(),
+      name,
+      cat,
+      status,
+      img,
+      packages
+    });
+
+    syncToCloud();
+    renderAll();
+
+    document.getElementById("pName").value = "";
+    document.getElementById("pImg").value = "";
+    document.getElementById("pPkgs").value = "";
+    alert("New panel added successfully!");
+  }
+
+  function deletePanel(id) {
+    if (!confirm("Delete this panel?")) return;
+    storeState.panels = storeState.panels.filter(p => p.id !== id);
+    syncToCloud();
+    renderAll();
+  }
+
+  function updateOrderStatus(orderId, newStatus) {
+    const ord = storeState.orders.find(o => o.id === orderId);
+    if (!ord) return;
+    ord.status = newStatus;
+    syncToCloud();
+    renderAll();
+  }
+
+  function renderAdminLists() {
+    const pEl = document.getElementById("admPanelList");
+    if (pEl) {
+      pEl.innerHTML = (storeState.panels || []).map(p => `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
+          <div>
+            <b style="font-size:12px;">${p.name}</b>
+            <div style="font-size:11px; color:var(--muted);">${p.cat} • ${p.packages.map(x => `${x.label}:${x.price}৳`).join(", ")}</div>
+          </div>
+          <button onclick="deletePanel('${p.id}')" style="background:var(--red); color:#fff; border:none; padding:5px 9px; border-radius:6px; cursor:pointer; font-size:11px;">Del</button>
+        </div>
+      `).join("") || `<p style="font-size:12px; color:var(--muted);">No panels.</p>`;
+    }
+
+    const oEl = document.getElementById("admOrderList");
+    if (oEl) {
+      oEl.innerHTML = (storeState.orders || []).map(o => `
+        <div style="padding:8px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:12px;">
+          <b>#${o.id}</b> • ${o.panel} (${o.pkg} - ${o.amount}৳)
+          <div style="color:var(--muted); font-size:11px;">${o.method}: ${o.sender} | TrxID: ${o.trx} | TG: ${o.tg || "N/A"}</div>
+          <div style="margin-top:6px; display:flex; gap:6px; align-items:center;">
+            <span>Status: <b>${o.status}</b></span>
+            <button onclick="updateOrderStatus('${o.id}', 'Approved')" style="background:var(--green); color:#000; border:none; padding:4px 8px; border-radius:6px; font-weight:700; cursor:pointer; font-size:11px;">Approve</button>
+            <button onclick="updateOrderStatus('${o.id}', 'Rejected')" style="background:var(--red); color:#fff; border:none; padding:4px 8px; border-radius:6px; font-weight:700; cursor:pointer; font-size:11px;">Reject</button>
+          </div>
+        </div>
+      `).join("") || `<p style="font-size:12px; color:var(--muted);">No orders yet.</p>`;
+    }
+  }
+    function switchSec(sec, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.getElementById("sec-" + sec).classList.add("active");
+    document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+    btn.classList.add("active");
+  }
+
+  function closeModal(id) {
+    document.getElementById(id).classList.remove("show");
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    renderAll();
+    listenCloud();
+    setTimeout(() => {
+      document.getElementById("noticeModal").classList.add("show");
+    }, 500);
+  });
+</script>
+</body>
+</html>
