@@ -8,42 +8,54 @@
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <style>
   :root {
-    --bg: #070510;
-    --card: #120e24;
-    --card2: #1a1533;
-    --primary: #9d4edd;
-    --neon: #c77dff;
-    --pink: #ff2a85;
-    --cyan: #00f5d4;
-    --green: #00e676;
-    --red: #ff3d57;
-    --gold: #ffb703;
+    --bg: #070511;
+    --bg-grad: radial-gradient(circle at 50% 0%, #241047 0%, #0d081d 45%, #070511 100%);
+    --card: #120d26;
+    --card2: #1a1336;
+    --border-neon: rgba(168, 85, 247, 0.45);
+    --border-pink: rgba(255, 42, 133, 0.5);
+    --purple: #8b5cf6;
+    --neon: #c084fc;
+    --pink: #e81cff;
+    --magenta: #ff2a85;
+    --green: #10b981;
+    --mint: #34d399;
+    --gold: #fbbf24;
+    --red: #f43f5e;
     --text: #ffffff;
-    --muted: #a39ec2;
+    --muted: #a59ec9;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Poppins', sans-serif; -webkit-tap-highlight-color: transparent; }
-  body { background: radial-gradient(circle at top, #190d36 0%, var(--bg) 55%); color: var(--text); padding-bottom: 95px; overflow-x: hidden; min-height: 100vh; }
+  body { background: var(--bg-grad); color: var(--text); padding-bottom: 96px; overflow-x: hidden; min-height: 100vh; }
 
   .header {
     display: flex; justify-content: space-between; align-items: center; gap: 8px;
-    padding: 12px 14px; background: rgba(14, 10, 28, 0.92);
-    border-bottom: 1px solid rgba(199, 125, 255, 0.25);
+    padding: 11px 14px; background: rgba(12, 8, 26, 0.92);
+    border-bottom: 1px solid rgba(168, 85, 247, 0.28);
     position: sticky; top: 0; z-index: 100; backdrop-filter: blur(12px);
   }
-  .brand { font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 0 12px var(--primary); display: flex; align-items: center; gap: 7px; white-space: nowrap; }
-  .brand-sub { font-size: 9px; color: var(--cyan); letter-spacing: 1px; display: block; font-family: 'Poppins', sans-serif; }
+  .brand { font-family: 'Orbitron', sans-serif; font-size: 13px; font-weight: 800; color: #fff; text-shadow: 0 0 12px rgba(192, 132, 252, 0.7); display: flex; align-items: center; gap: 8px; }
+  .brand-badge { font-size: 9px; color: var(--mint); letter-spacing: 0.8px; display: block; font-family: 'Poppins', sans-serif; font-weight: 600; }
   .header-btns { display: flex; align-items: center; gap: 6px; }
   .pill-btn {
-    background: var(--card2); border: 1px solid rgba(199, 125, 255, 0.35); color: #fff;
-    padding: 5px 10px; border-radius: 18px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
+    background: var(--card2); border: 1px solid rgba(168, 85, 247, 0.35); color: #e9d5ff;
+    padding: 5px 10px; border-radius: 10px; font-size: 11px; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 5px;
   }
-  .btn-login { background: linear-gradient(90deg, var(--primary), var(--pink)); border: none; color: #fff; padding: 6px 12px; border-radius: 18px; font-size: 11px; font-weight: 700; cursor: pointer; box-shadow: 0 0 12px rgba(255, 42, 133, 0.45); }
-  .btn-admin { background: rgba(0, 245, 212, 0.14); border: 1px solid var(--cyan); color: var(--cyan); padding: 5px 10px; border-radius: 18px; font-size: 11px; font-weight: 700; cursor: pointer; }
+  .btn-login {
+    background: linear-gradient(90deg, #9333ea, #ec4899); border: none; color: #fff;
+    padding: 6px 12px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 0 14px rgba(236, 72, 153, 0.45);
+  }
+  .btn-admin {
+    background: rgba(16, 185, 129, 0.14); border: 1px solid rgba(52, 211, 153, 0.5); color: var(--mint);
+    padding: 5px 10px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
 
   .container { max-width: 480px; margin: 0 auto; padding: 12px; }
   .banner {
-    width: 100%; height: 162px; border-radius: 18px; overflow: hidden;
-    border: 1.5px solid rgba(199, 125, 255, 0.55); box-shadow: 0 0 22px rgba(157, 78, 221, 0.35);
+    width: 100%; height: 168px; border-radius: 18px; overflow: hidden;
+    border: 1.5px solid rgba(192, 132, 252, 0.65);
+    box-shadow: 0 0 24px rgba(147, 51, 234, 0.35), inset 0 0 14px rgba(236, 72, 153, 0.25);
     margin-bottom: 14px; position: relative; background: var(--card2);
   }
   .banner img { width: 100%; height: 100%; object-fit: cover; }
@@ -53,81 +65,86 @@
   .story { text-align: center; min-width: 62px; cursor: pointer; }
   .story-ring {
     width: 58px; height: 58px; border-radius: 50%; padding: 2.5px;
-    background: linear-gradient(135deg, var(--pink), var(--neon), var(--cyan));
-    margin: 0 auto 5px; box-shadow: 0 0 12px rgba(199, 125, 255, 0.4);
+    background: linear-gradient(135deg, #ff2a85, #a855f7, #06b6d4);
+    margin: 0 auto 5px; box-shadow: 0 0 12px rgba(168, 85, 247, 0.45);
   }
   .story-ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; background: var(--bg); }
-  .story p { font-size: 10.5px; color: #e8e5ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62px; }
+  .story p { font-size: 10.5px; color: #f3e8ff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 62px; }
 
   .tabs { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 14px; scrollbar-width: none; }
   .tabs::-webkit-scrollbar { display: none; }
   .tab {
     background: var(--card2); color: var(--muted); border: 1px solid rgba(255,255,255,0.08);
-    padding: 7px 14px; border-radius: 14px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
+    padding: 7px 14px; border-radius: 11px; font-size: 11.5px; font-weight: 700; cursor: pointer; white-space: nowrap;
   }
-  .tab.active { background: linear-gradient(45deg, var(--primary), var(--pink)); color: #fff; border-color: transparent; box-shadow: 0 0 14px rgba(157,78,221,0.55); }
+  .tab.active {
+    background: linear-gradient(90deg, #7e22ce, #db2777); color: #fff;
+    border-color: rgba(244, 114, 182, 0.6); box-shadow: 0 0 14px rgba(219, 39, 119, 0.45);
+  }
 
   .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 18px; }
   .card {
-    background: linear-gradient(180deg, #16112c 0%, var(--card) 100%);
+    background: linear-gradient(180deg, #171033 0%, #100b22 100%);
     border-radius: 16px; overflow: hidden;
-    border: 1.2px solid rgba(199, 125, 255, 0.35);
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+    border: 1.3px solid rgba(168, 85, 247, 0.42);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5), 0 0 12px rgba(139, 92, 246, 0.16);
     transition: 0.2s; cursor: pointer; position: relative;
   }
   .card:active { transform: scale(0.97); }
-  .card-top { position: relative; height: 118px; background: #1c1638; }
+  .card-top { position: relative; height: 118px; background: #1d153d; }
   .card-img { width: 100%; height: 100%; object-fit: cover; }
   .verified-pill {
-    position: absolute; top: 8px; right: 8px; background: rgba(10, 8, 20, 0.85);
-    color: var(--cyan); border: 1px solid rgba(0, 245, 212, 0.45);
+    position: absolute; top: 8px; right: 8px; background: rgba(10, 18, 22, 0.88);
+    color: var(--mint); border: 1px solid rgba(52, 211, 153, 0.55);
     font-size: 9px; font-weight: 700; padding: 2px 7px; border-radius: 99px;
   }
   .coin-pill {
-    position: absolute; bottom: 8px; right: 8px; background: rgba(255, 183, 3, 0.2);
-    color: var(--gold); border: 1px solid rgba(255, 183, 3, 0.5);
+    position: absolute; bottom: 8px; right: 8px; background: rgba(42, 28, 7, 0.88);
+    color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.55);
     font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 8px;
   }
   .card-body { padding: 10px; }
   .card-title { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .card-sub { font-size: 10px; color: var(--muted); margin-bottom: 7px; display: flex; justify-content: space-between; align-items: center; }
-  .st-online { color: var(--green); font-weight: 700; }
+  .st-online { color: var(--mint); font-weight: 700; }
   .st-offline { color: var(--red); font-weight: 700; }
   .tag-row { display: flex; gap: 5px; margin-bottom: 9px; flex-wrap: wrap; }
-  .tag-chip { font-size: 9px; font-weight: 700; background: rgba(157, 78, 221, 0.18); color: var(--neon); padding: 2px 6px; border-radius: 6px; }
+  .tag-chip { font-size: 9px; font-weight: 700; background: rgba(139, 92, 246, 0.18); color: var(--neon); border: 1px solid rgba(192, 132, 252, 0.25); padding: 2px 6px; border-radius: 6px; }
   .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
-  .price-box { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; padding: 4px 7px; line-height: 1.1; }
+  .price-box { background: rgba(16, 185, 129, 0.08); border: 1px solid rgba(16, 185, 129, 0.3); border-radius: 9px; padding: 4px 7px; line-height: 1.1; }
   .price-box small { font-size: 8px; color: var(--muted); display: block; }
-  .price-box b { font-size: 11.5px; color: var(--green); }
+  .price-box b { font-size: 11.5px; color: var(--mint); }
   .btn-buy-mini {
-    background: linear-gradient(90deg, var(--primary), var(--pink)); color: #fff; border: none;
+    background: linear-gradient(90deg, #9333ea, #e11d48); color: #fff; border: none;
     border-radius: 9px; padding: 7px 11px; font-size: 11px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 0 10px rgba(225, 29, 72, 0.4);
   }
 
   .feed-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
-  .feed-tab { background: var(--card2); border: 1px solid rgba(255,255,255,0.08); color: var(--muted); padding: 9px; border-radius: 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
-  .feed-tab.active { background: linear-gradient(90deg, #5a189a, var(--pink)); color: #fff; border-color: transparent; }
+  .feed-tab { background: var(--card2); border: 1px solid rgba(168, 85, 247, 0.25); color: var(--muted); padding: 9px; border-radius: 12px; font-size: 11.5px; font-weight: 700; cursor: pointer; }
+  .feed-tab.active { background: linear-gradient(90deg, #6d28d9, #db2777); color: #fff; border-color: transparent; box-shadow: 0 0 14px rgba(219, 39, 119, 0.4); }
 
   .modal {
-    display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.86);
+    display: none; position: fixed; inset: 0; background: rgba(4, 2, 12, 0.88);
     z-index: 999; align-items: center; justify-content: center; padding: 14px; backdrop-filter: blur(6px);
   }
   .modal.show { display: flex; }
   .modal-box {
-    background: var(--card); border: 1.5px solid rgba(199, 125, 255, 0.5); border-radius: 20px;
+    background: linear-gradient(180deg, #16102e 0%, #100b22 100%);
+    border: 1.5px solid rgba(192, 132, 252, 0.55); border-radius: 20px;
     width: 100%; max-width: 430px; max-height: 90vh; overflow-y: auto; padding: 18px;
-    box-shadow: 0 0 28px rgba(157, 78, 221, 0.4); position: relative;
+    box-shadow: 0 0 28px rgba(147, 51, 234, 0.4); position: relative;
   }
   .close-btn { position: absolute; top: 14px; right: 16px; font-size: 22px; color: var(--muted); cursor: pointer; }
   .lbl { font-size: 11px; color: var(--neon); display: block; margin-bottom: 4px; font-weight: 600; }
   .input, select, textarea {
-    width: 100%; background: var(--card2); border: 1px solid rgba(157,78,221,0.35);
+    width: 100%; background: var(--card2); border: 1px solid rgba(168, 85, 247, 0.35);
     color: #fff; padding: 10px 12px; border-radius: 11px; margin-bottom: 10px; font-size: 13px; outline: none;
   }
   .btn-full {
     width: 100%; padding: 11px; border: none; border-radius: 12px; font-weight: 700; font-size: 13px;
-    background: linear-gradient(90deg, var(--primary), var(--pink)); color: #fff; cursor: pointer; margin-top: 6px;
-    box-shadow: 0 0 15px rgba(157, 78, 221, 0.4);
+    background: linear-gradient(90deg, #9333ea, #ec4899); color: #fff; cursor: pointer; margin-top: 6px;
+    box-shadow: 0 0 16px rgba(236, 72, 153, 0.4);
   }
   .btn-google {
     width: 100%; padding: 11px; border-radius: 12px; font-weight: 700; font-size: 13px;
@@ -137,28 +154,29 @@
   .pkg-item {
     display: flex; justify-content: space-between; align-items: center;
     background: var(--card2); padding: 11px 14px; border-radius: 11px; margin-bottom: 8px;
-    border: 1px solid rgba(255,255,255,0.08); cursor: pointer;
+    border: 1px solid rgba(168, 85, 247, 0.22); cursor: pointer;
   }
-  .pkg-item.selected { border-color: var(--cyan); background: rgba(0, 245, 212, 0.12); }
+  .pkg-item.selected { border-color: var(--mint); background: rgba(16, 185, 129, 0.14); }
 
   .bottom-nav {
-    position: fixed; bottom: 0; left: 0; right: 0; background: rgba(16, 12, 32, 0.96);
-    border-top: 1px solid rgba(199, 125, 255, 0.28); display: flex; justify-content: space-around; align-items: center;
+    position: fixed; bottom: 0; left: 0; right: 0; background: rgba(13, 9, 28, 0.96);
+    border-top: 1px solid rgba(168, 85, 247, 0.3); display: flex; justify-content: space-around; align-items: center;
     padding: 8px 4px; z-index: 200; backdrop-filter: blur(12px);
   }
   .nav-item { text-align: center; color: var(--muted); font-size: 10.5px; cursor: pointer; flex: 1; }
   .nav-item.active { color: var(--neon); font-weight: 700; }
   .nav-item i { display: block; font-size: 17px; margin-bottom: 3px; }
   .nav-center {
-    width: 48px; height: 48px; border-radius: 50%; margin-top: -22px;
-    background: linear-gradient(135deg, var(--primary), var(--pink)); color: #fff;
+    width: 50px; height: 50px; border-radius: 50%; margin-top: -24px;
+    background: linear-gradient(135deg, #10b981, #059669); color: #fff;
+    border: 2px solid rgba(167, 243, 208, 0.5);
     display: flex; flex-direction: column; align-items: center; justify-content: center;
-    box-shadow: 0 0 18px rgba(255, 42, 133, 0.6); font-size: 10px; font-weight: 700; cursor: pointer;
+    box-shadow: 0 0 18px rgba(16, 185, 129, 0.65); font-size: 10px; font-weight: 700; cursor: pointer;
   }
   .section { display: none; }
   .section.active { display: block; }
-  .admin-card { background: var(--card2); padding: 12px; border-radius: 14px; margin-bottom: 12px; border: 1px solid rgba(255,255,255,0.08); }
-  .preview-img { width: 100%; height: 95px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--primary); display: none; }
+  .admin-card { background: var(--card2); padding: 12px; border-radius: 14px; margin-bottom: 12px; border: 1px solid rgba(168, 85, 247, 0.22); }
+  .preview-img { width: 100%; height: 95px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; border: 1px solid var(--neon); display: none; }
 </style>
 </head>
 <body>
@@ -167,7 +185,7 @@
       <i class="fas fa-bolt"></i>
       <div>
         <span id="headerBrandText">ABDULLAH MODZ SHOP</span>
-        <span class="brand-sub" id="headerSubText">VERIFIED DIGITAL STORE</span>
+        <span class="brand-badge" id="headerSubText">VERIFIED DIGITAL STORE</span>
       </div>
     </div>
     <div class="header-btns">
@@ -213,8 +231,8 @@
       <h3 style="margin-bottom:12px;">Add Fund / Payment Info</h3>
       <div class="admin-card">
         <p style="font-size:12px; color:var(--muted); margin-bottom:8px;">Official Payment Numbers:</p>
-        <p style="font-size:13px; margin-bottom:6px;"><b>bKash:</b> <span id="viewBkash" style="color:var(--pink);">Not Set</span></p>
-        <p style="font-size:13px; margin-bottom:10px;"><b>Nagad:</b> <span id="viewNagad" style="color:#ff9100;">Not Set</span></p>
+        <p style="font-size:13px; margin-bottom:6px;"><b>bKash:</b> <span id="viewBkash" style="color:#f472b6;">Not Set</span></p>
+        <p style="font-size:13px; margin-bottom:10px;"><b>Nagad:</b> <span id="viewNagad" style="color:#fb923c;">Not Set</span></p>
         <a id="tgSupportBtn" href="https://t.me/" target="_blank" class="btn-full" style="display:block; text-align:center; text-decoration:none;">
           <i class="fab fa-telegram"></i> Telegram Support & Channel
         </a>
@@ -235,7 +253,7 @@
     <div id="sec-profile" class="section">
       <h3 style="margin-bottom:12px;">Profile</h3>
       <div class="admin-card">
-        <p id="userSessionInfo" style="font-size:13px; color:var(--cyan); margin-bottom:6px;">Not logged in with Gmail</p>
+        <p id="userSessionInfo" style="font-size:13px; color:var(--mint); margin-bottom:6px;">Not logged in with Gmail</p>
         <p id="profileBrandName" style="font-size:14px; font-weight:700;">ABDULLAH MODZ SHOP</p>
         <p style="font-size:12px; color:var(--muted); margin:6px 0 12px;">Instant digital panel store with bKash & Nagad support.</p>
         <button class="btn-full" id="profileAuthBtn" onclick="openAuthModal()">Login with Gmail</button>
@@ -303,8 +321,8 @@
       <label class="lbl">Quantity</label>
       <input type="number" id="pkgQty" class="input" value="1" min="1" onchange="updateModalTotal()">
 
-      <input type="text" id="couponInput" class="input" placeholder="Coupon code (optional)" oninput="updateModalTotal()">
-      <p id="mTotalPrice" style="font-size:14px; font-weight:700; color:var(--green); margin-bottom:6px;"></p>
+      <input type="text" id="couponInput" class="input" placeholder="Coupon code (MODZ10 / VIP20)" oninput="updateModalTotal()">
+      <p id="mTotalPrice" style="font-size:14px; font-weight:700; color:var(--mint); margin-bottom:6px;"></p>
       <button class="btn-full" onclick="openCheckout()">Proceed to Checkout</button>
     </div>
   </div>
@@ -317,8 +335,8 @@
       <p id="chkSummary" style="font-size:13px; color:var(--neon); margin-bottom:10px; font-weight:600;"></p>
       <div class="admin-card" style="margin-bottom:12px;">
         <p style="font-size:12px;">Send Money to:</p>
-        <p style="font-size:13px; margin-top:4px;"><b>bKash:</b> <span id="chkBkash" style="color:var(--pink);"></span></p>
-        <p style="font-size:13px; margin-top:2px;"><b>Nagad:</b> <span id="chkNagad" style="color:#ff9100;"></span></p>
+        <p style="font-size:13px; margin-top:4px;"><b>bKash:</b> <span id="chkBkash" style="color:#f472b6;"></span></p>
+        <p style="font-size:13px; margin-top:2px;"><b>Nagad:</b> <span id="chkNagad" style="color:#fb923c;"></span></p>
       </div>
       <select id="payMethod" class="input">
         <option value="bKash">bKash</option>
@@ -425,8 +443,8 @@
         </div>
       </div>
     </div>
-            </div>
-            <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  </div>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <script>
   const firebaseConfig = {
@@ -793,7 +811,7 @@
       box.innerHTML = orders.slice(0, 5).map((o, i) => `
         <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:12px;">
           <span><b>#${i + 1}</b> ${o.tg || o.sender} <small style="color:var(--muted);">(${o.panel})</small></span>
-          <b style="color:var(--green);">৳${o.amount}</b>
+          <b style="color:var(--mint);">৳${o.amount}</b>
         </div>
       `).join("");
     } else {
@@ -805,7 +823,7 @@
       box.innerHTML = orders.slice(0, 5).map(o => `
         <div style="display:flex; justify-content:space-between; align-items:center; padding:6px 0; border-bottom:1px solid rgba(255,255,255,0.06); font-size:12px;">
           <span><b>#${o.id}</b> • ${o.panel} (${o.pkg})</span>
-          <span style="color:${o.status === 'Approved' ? 'var(--green)' : (o.status === 'Rejected' ? 'var(--red)' : '#ffd166')}; font-weight:700;">${o.status}</span>
+          <span style="color:${o.status === 'Approved' ? 'var(--mint)' : (o.status === 'Rejected' ? 'var(--red)' : '#ffd166')}; font-weight:700;">${o.status}</span>
         </div>
       `).join("");
     }
@@ -915,7 +933,7 @@
       <div class="admin-card">
         <div style="display:flex; justify-content:space-between; font-size:13px; font-weight:700;">
           <span>#${o.id} - ${o.panel}</span>
-          <span style="color:${o.status === 'Approved' ? 'var(--green)' : (o.status === 'Rejected' ? 'var(--red)' : '#ffd166')};">${o.status}</span>
+          <span style="color:${o.status === 'Approved' ? 'var(--mint)' : (o.status === 'Rejected' ? 'var(--red)' : '#ffd166')};">${o.status}</span>
         </div>
         <p style="font-size:12px; color:var(--muted); margin-top:4px;">${o.pkg} • ${o.amount} BDT (${o.method})</p>
         <p style="font-size:11px; color:var(--muted);">TrxID: ${o.trx} | From: ${o.sender}</p>
@@ -945,7 +963,7 @@
           <div style="color:var(--muted); font-size:11px;">${o.method}: ${o.sender} | TrxID: ${o.trx} | TG/Mail: ${o.tg || "N/A"}</div>
           <div style="margin-top:6px; display:flex; gap:6px; align-items:center;">
             <span>Status: <b>${o.status}</b></span>
-            <button onclick="updateOrderStatus('${o.id}', 'Approved')" style="background:var(--green); color:#000; border:none; padding:4px 8px; border-radius:6px; font-weight:700; cursor:pointer; font-size:11px;">Approve</button>
+            <button onclick="updateOrderStatus('${o.id}', 'Approved')" style="background:var(--mint); color:#000; border:none; padding:4px 8px; border-radius:6px; font-weight:700; cursor:pointer; font-size:11px;">Approve</button>
             <button onclick="updateOrderStatus('${o.id}', 'Rejected')" style="background:var(--red); color:#fff; border:none; padding:4px 8px; border-radius:6px; font-weight:700; cursor:pointer; font-size:11px;">Reject</button>
           </div>
         </div>
